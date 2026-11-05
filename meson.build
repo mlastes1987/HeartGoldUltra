@@ -144,14 +144,13 @@ main = executable('main',
     sources : [
         pokeheartgold_c,
         pokeheartgold_asm,
-        nitrodwc_asm,
         naix_headers,
     ],
     c_args : [
         '-DPM_KEEP_ASSERTS',
         '-D' + game_version,
         '-W', 'all',
-        '-W', 'nopedantic',
+        '-W', 'pedantic',
         '-W', 'noimpl_signedunsigned',
         '-W', 'noimplicitconv',
         '-W', 'nounusedarg',
@@ -180,6 +179,7 @@ main = executable('main',
     link_with : [
         libsyscall,
         libspl,
+        libgds,
         libdsprot,
         libirc,
     ],
@@ -250,7 +250,7 @@ main_sbins_lz = [
     'options_app.sbin_LZ',
     'OVY_55.sbin_LZ',
     'OVY_56.sbin_LZ',
-    'OVY_57.sbin_LZ',
+    'capsule_menu.sbin_LZ',
     'OVY_58.sbin_LZ',
     'OVY_59.sbin_LZ',
     'intro_title.sbin_LZ',
@@ -325,7 +325,7 @@ main_sbins_lz = [
 ]
 
 main_lz = custom_target('main.lz',
-    command : [ 
+    command : [
         compstatic_exe,
         '-9',
         '-c',
